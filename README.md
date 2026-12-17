@@ -30,7 +30,12 @@ npm run dev                                 # http://localhost:3000
 | `GEMINI_API_KEY` | Ключ Google Gemini для AI-аналітика |
 | `GEMINI_MODEL` | Необов'язково, модель (типово `gemini-flash-latest`) |
 | `APP_PASSWORD` | Пароль до застосунку; порожній — без пароля |
+| `WIDGET_KEY` | Необов'язково, ключ для зведення `/api/widget` (віджет на телефоні); порожній — зведення закрите |
 | `COINGECKO_API_KEY` | Необов'язково, demo-ключ CoinGecko |
+
+## Віджет на телефоні
+
+`GET /api/widget` із заголовком `Authorization: Bearer $WIDGET_KEY` віддає лише для читання: суму статків, зміну за день, графік за місяць і активи, що найбільше рухались. `scripts/google-sheet-widget.gs` копіює це в приватну Google-таблицю, яку читає віджет; кроки налаштування описані на початку файлу.
 
 ## Тести
 
