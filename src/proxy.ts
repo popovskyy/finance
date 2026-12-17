@@ -14,8 +14,9 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Everything except the unlock flow and the static files a locked device still needs.
+  // Everything except the unlock flow, the static files a locked device still needs,
+  // and the widget summary, which checks its own key.
   matcher: [
-    "/((?!unlock|api/unlock|_next/static|_next/image|icons/|favicon.ico|manifest.webmanifest|sw.js|offline.html).*)",
+    "/((?!unlock|api/unlock|api/widget$|_next/static|_next/image|icons/|favicon.ico|manifest.webmanifest|sw.js|offline.html).*)",
   ],
 };
